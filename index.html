@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVIS Birthday Protocol</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap');
+*{box-sizing:border-box;}
+body{
+  margin:0; padding:0;
+  background:#000;
+  color:#00e6ff;
+  font-family:'Orbitron',sans-serif;
+  overflow:hidden;
+}
+.glow{ 
+    color: #fff;
+    text-shadow:0 0 20px #00e6ff; }
+.center{ display:flex; justify-content:center; align-items:center; flex-direction:column; }
+button{
+  padding:10px 20px; border:1px solid #00e6ff; background:transparent; color:#00e6ff; font-size:16px; cursor:pointer; margin-top:15px;
+}
+button:hover{background:#00e6ff; color:black;}
+.section{
+  min-height:100vh;
+  display:flex; justify-content:center; align-items:center;
+  flex-direction:column;
+  text-align:center;
+  position:relative;
+}
+.hidden{display:none;}
+
+/* Particle Background */
+.particle{
+  position:absolute; width:4px; height:4px; border-radius:50%; background:cyan;
+  opacity:0.7; animation:float linear infinite;
+}
+@keyframes float{
+  0%{transform:translateY(100vh) scale(1);}
+  100%{transform:translateY(-50px) scale(0.5);}
+}
+
+/* Sections */
+#intro{ background:radial-gradient(circle,#0a2238,#000); }
+#guide{ background:linear-gradient(#000,#00151a); }
+#cakeSection{ background:radial-gradient(circle,#150000,#000); }
+#giftSection{ background:radial-gradient(circle,#000,#150000); }
+
+/* Cake Styles */
+.cake{
+  width:200px; height:120px; background:#ffb3c6; border-radius:10px; position:relative; margin:20px auto; cursor:pointer; box-shadow:0 0 25px #ff69b4;
+  display:flex; justify-content:center; align-items:center; flex-direction:column;
+}
+.candle{
+  width:10px; height:40px; background:white; position:absolute; top:-40px; left:50%; transform:translateX(-50%);
+}
+.flame{
+  width:14px; height:20px; background:orange; border-radius:50%;
+  position:absolute; top:-20px; left:-2px;
+  animation:flicker .2s infinite alternate;
+}
+@keyframes flicker{ from{transform:scale(1);} to{transform:scale(1.1);} }
+.cakeCut{ background: linear-gradient(to top, #ffb3c6 50%, #ff6699 50%); }
+
+/* Gift Box */
+.box{
+  width:150px; height:130px; background:#8b0000; margin:30px auto; position:relative; cursor:pointer; box-shadow:0 0 25px crimson;
+}
+.box::before{
+  content:''; position:absolute; width:100%;height:20px; background:crimson; top:-20px; left:0;
+}
+.ribbon{
+  position:absolute; width:20px; height:100%; background:gold; left:50%; top:0; transform:translateX(-50%);
+}
+
+/* Iron Man flying */
+#ironman{
+  width:80px; position:fixed; top:50%; left:-100px; transition:all 4s linear;
+  z-index:50;
+}
+
+/* Fireworks */
+.firework{
+  position:absolute; width:6px; height:6px; border-radius:50%; background:yellow; pointer-events:none; animation:fw 1s ease-out forwards;
+}
+@keyframes fw{
+  0%{opacity:1; transform:translate(0,0);}
+  100%{opacity:0; transform:translate(var(--x),var(--y));}
+}
+</style>
+</head>
+<body>
+
+<!-- Particles Background -->
+<div id="particles"></div>
+
+<!-- INTRO -->
+<div id="intro" class="section center">
+  <h1 class="glow">SYSTEM BOOTING...</h1>
+  <p class="glow">Initializing J.A.R.V.I.S protocol for Birthday</p>
+  <button id="startBtn">Start Experiencing</button>
+</div>
+
+<!-- GUIDE -->
+<div id="guide" class="section center hidden">
+  <h2 class="glow">Greetings, Shubham</h2>
+  <p id="guideText" class="glow">I am JARVIS. Follow my instructions carefully.</p>
+  <button id="nextStepBtn">Next</button>
+</div>
+
+<!-- CAKE -->
+<div id="cakeSection" class="section center hidden">
+    <h1 class="glow">Happy Birthday!</h1>
+  <h2 class="glow">🎂 Birthday Cake 🎂</h2>
+  <p>Use your hand (mouse/touch) to blow out the candle, then click the cake to cut it!</p>
+  <div class="cake" id="cake">
+    <div class="candle" id="candle">
+      <div class="flame" id="flame"></div>
+    </div>
+  </div>
+</div>
+  <a href="#destination-section"></a>
+  <h2 id="destination-section"></h2>
+  <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef, #fecfef);
+            color: #333;
+            overflow-x: hidden;
+        }
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 0;
+            z-index: 10;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        nav ul li {
+            display: inline;
+            margin: 0 20px;
+        }
+        nav a {
+            color: #ff6b6b;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #e55b5b;
+        }
+        section {
+            min-height: 100vh;
+            padding: 80px 20px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        #home h1 {
+            font-size: 4em;
+            color: #ff6b6b;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        #home .cake {
+            width: 200px;
+            height: 150px;
+            background: #f4a261;
+            border-radius: 10px;
+            position: relative;
+            margin: 20px auto;
+            animation: wiggle 1s ease-in-out infinite;
+        }
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-3deg); }
+            75% { transform: rotate(3deg); }
+        }
+        #home .cake::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 40px;
+            background: #e76f51;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+        }
+        #home .cake::after {
+            content: '🎂';
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2em;
+        }
+        #wishes .message {
+            font-size: 1.5em;
+            max-width: 600px;
+            line-height: 1.6;
+            animation: fadeIn 2s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        #fun .fun-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 800px;
+        }
+        .fun-item {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+        .fun-item:hover {
+            transform: scale(1.05);
+        }
+        button {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1em;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #e55b5b;
+        }
+        #contact {
+            background: rgba(0, 0, 0, 0.1);
+        }
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        .balloons {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .balloon {
+            position: absolute;
+            width: 50px;
+            height: 70px;
+            background: radial-gradient(circle at 30% 30%, #ff6b6b, #4ecdc4);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: float 6s ease-in-out infinite;
+        }
+        .balloon:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .balloon:nth-child(2) { left: 30%; animation-delay: 1s; background: radial-gradient(circle at 30% 30%, #ffe66d, #ff6b6b); }
+        .balloon:nth-child(3) { left: 60%; animation-delay: 2s; background: radial-gradient(circle at 30% 30%, #a8e6cf, #4ecdc4); }
+        .balloon:nth-child(4) { left: 80%; animation-delay: 3s; background: radial-gradient(circle at 30% 30%, #dcedc8, #ffe66d); }
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); }
+            50% { transform: translateY(50vh) rotate(180deg); }
+        }
+    </style>
+  <header>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#wishes">Wishes</a></li>
+                <li><a href="#fun">Fun Zone</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home">
+        <div class="balloons">
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+        </div>
+        <h1>Happy Birthday!</h1>
+        <p>Welcome to your special day celebration!</p>
+        <div class="cake"></div>
+        <button onclick="celebrate()">Celebrate!</button>
+    </section>
+
+    <section id="wishes">
+        <h2>Heartfelt Wishes</h2>
+        <div class="message">
+            <p>Happy Birthday to an amazing person! May your year be filled with joy, love, and unforgettable moments. You're the best, and I hope all your dreams come true!</p>
+            <p>Cheers to another year of adventures! 🎉</p>
+        </div>
+    </section>
+
+    <section id="fun">
+        <h2>Fun Zone</h2>
+        <div class="fun-grid">
+            <div class="fun-item">
+                <h3>Birthday Quiz</h3>
+                <p>Test your knowledge!</p>
+                <button onclick="startQuiz()">Start Quiz</button>
+            </div>
+            <div class="fun-item">
+                <h3>Virtual Gift</h3>
+                <p>Click for a surprise!</p>
+                <button onclick="showGift()">Open Gift</button>
+            </div>
+            <div class="fun-item">
+                <h3>Memory Lane</h3>
+                <p>Recall fun times.</p>
+                <button onclick="alert('Remember that time...? When you meet me at EGD lab for the very 1st time😆')">Reminisce</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Happy Birthday Site. Made with joy!</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Celebrate function with confetti
+        function celebrate() {
+            const canvas = document.createElement('canvas');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            canvas.style.position = 'fixed';
+            canvas.style.top = '0';
+            canvas.style.left = '0';
+            canvas.style.pointerEvents = 'none';
+            canvas.style.zIndex = '20';
+            document.body.appendChild(canvas);
+
+            const ctx = canvas.getContext('2d');
+            const particles = [];
+
+            for (let i = 0; i < 100; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 10,
+                    vy: Math.random() * 5 + 5,
+                    color: `hsl(${Math.random() * 360}, 100%, 50%)`,
+                    size: Math.random() * 10 + 5
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.1;
+                    if (p.y > canvas.height) {
+                        p.y = 0;
+                        p.x = Math.random() * canvas.width;
+                    }
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+
+            setTimeout(() => {
+                document.body.removeChild(canvas);
+            }, 5000);
+        }
+
+        // Simple quiz
+        function startQuiz() {
+            const questions = [
+                { q: "What's your favorite color?", a: "black" },
+                { q: "How old are you turning?", a: "20" }
+            ];
+            let score = 0;
+            questions.forEach(item => {
+                const answer = prompt(item.q);
+                if (answer && answer.toLowerCase() === item.a.toLowerCase()) score++;
+            });
+            alert(`You got ${score}/${questions.length} correct!`);
+        }
+
+        // Show gift
+        function showGift() {
+            alert('🎁 Your gift: A lifetime supply of happiness! 🎉');
+        }
+    </script>
+</style>
+
+<audio id="bgMusic" src="https://www.bensound.com/bensound-music/bensound-epic.mp3" loop></audio>
+
+<script>
+let currentUtterance;
+
+// --- Stop previous speech and speak ---
+function speak(text){
+  if(currentUtterance) speechSynthesis.cancel(); // stop previous
+  currentUtterance = new SpeechSynthesisUtterance(text);
+  let voices = speechSynthesis.getVoices();
+  let jarvisVoice = voices.find(v=>v.lang.includes('en-GB') && v.name.toLowerCase().includes('male')) || voices[0];
+  currentUtterance.voice = jarvisVoice;
+  currentUtterance.rate = 0.95;
+  currentUtterance.pitch = 1;
+  speechSynthesis.speak(currentUtterance);
+}
+
+// --- Particles Background ---
+function createParticles(){
+  for(let i=0;i<50;i++){
+    const p = document.createElement('div');
+    p.classList.add('particle');
+    p.style.left = Math.random()*window.innerWidth+'px';
+    p.style.top = Math.random()*window.innerHeight+'px';
+    p.style.animationDuration = 5+Math.random()*5+'s';
+    document.body.appendChild(p);
+  }
+}
+createParticles();
+
+// --- Start Experience ---
+document.getElementById('startBtn').onclick = ()=>{
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('guide').classList.remove('hidden');
+  document.getElementById('bgMusic').play();
+  speak("System online. Greetings Shubham. I am your personal assistant JARVIS.");
+};
+
+// --- Guide Steps ---
+let step=0;
+document.getElementById('nextStepBtn').onclick = ()=>{
+  step++;
+  const guideText=document.getElementById('guideText');
+  if(step===1){
+    guideText.innerText="Birthday detected. Activating surprise sequence.";
+    speak("Birthday detected. Happy Birthday Shubh. Activating surprise sequence.");
+  } else if(step===2){
+    document.getElementById('guide').classList.add('hidden');
+    document.getElementById('cakeSection').classList.remove('hidden');
+    speak("Here is your birthday cake. Use your hand (mouse or touch) to blow out the candle.");
+  }
+};
+
+// --- Hand gesture for cake blow (mouse move simulation) ---
+let flameBlown=false;
+document.getElementById('cakeSection').addEventListener('mousemove', e=>{
+  if(!flameBlown){
+    const candle = document.getElementById('candle');
+    const flame = document.getElementById('flame');
+    let rect = candle.getBoundingClientRect();
+    if(e.clientX > rect.left-50 && e.clientX < rect.right+50 && e.clientY < rect.bottom+30){
+      flame.style.display="none";
+      flameBlown=true;
+      speak("Candle blown successfully. Click the cake to cut it.");
+    }
+  }
+});
+
+// --- Fireworks ---
+function createFireworks(x,y){
+  for(let i=0;i<20;i++){
+    const fw = document.createElement('div');
+    fw.classList.add('firework');
+    let angle = Math.random()*360;
+    let distance = 50+Math.random()*50;
+    fw.style.setProperty('--x', Math.cos(angle*Math.PI/180)*distance + 'px');
+    fw.style.setProperty('--y', Math.sin(angle*Math.PI/180)*distance + 'px');
+    fw.style.left = x+'px';
+    fw.style.top = y+'px';
+    document.body.appendChild(fw);
+    setTimeout(()=>fw.remove(),1000);
+  }
+}
+
+// --- Cake Cut ---
+document.getElementById('cake').onclick = (e)=>{
+  const cake = document.getElementById('cake');
+  if(!cake.classList.contains('cakeCut')){
+    cake.classList.add('cakeCut');
+    createFireworks(e.clientX,e.clientY);
+    speak("Happy birthday shubham. Now, wait for gift");
+    setTimeout(()=>{
+      document.getElementById('cakeSection').classList.add('hidden');
+      document.getElementById('giftSection').classList.remove('hidden');
+    },1500);
+  }
+};
+</script>
+
+</body>
+</html>
